@@ -3,23 +3,25 @@ import Scene from "./engine/Scene";
 import { SCENES } from "./data/scenes";
 import { START_SCENE, INITIAL_STATS } from "./data/routing";
 
-/* GAME: holds the current scene id and the player's stats (points, flags...). */
+/* GAME: holds the current scene id and the player's stats (points, name, flags...). */
 export default function Game() {
   const [sceneId, setSceneId] = useState(START_SCENE);
   const [stats, setStats] = useState(INITIAL_STATS);
 
-  // Move to another scene, optionally changing stats (or resetting the game).
-  // `next` can be a scene id string OR a function (stats) => sceneId.
-  // The function receives the stats AFTER this choice's effects were applied,
-  // which is how point-based branching / multiple endings work.
-  const goTo = (next, effects, reset) => {
+  // Move to another scene.
+  //   next    : a scene id OR a function (stats) => sceneId (receives the NEW stats)
+  //   effects : numbers ADDED to stats, e.g. { affection: 2 }
+  //   reset   : true to restart with INITIAL_STATS
+  //   set     : values WRITTEN as-is into stats, e.g. { playerName: "Bob" }
+  const goTo = (next, effects, reset, set) => {
     // 1. work out the new stats
-    let newStats = stats;
+    let newStats;
     if (reset) {
-      newStats = INITIAL_STATS;
-    } else if (effects) {
-      newStats = { ...stats };
-      for (const k in effects) newStats[k] = (newStats[k] || 0) + effects[k];
+      newStats = { ...INITIAL_STATS };
+    } else {
+      newStats = { ...stats, ...(set || {}) };           // written values first
+      for (const k in effects || {})                      // then added points
+        newStats[k] = (newStats[k] || 0) + effects[k];
     }
     setStats(newStats);
 

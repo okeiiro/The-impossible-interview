@@ -1,8 +1,8 @@
 // The scene the game starts on
 export const START_SCENE = "menu";
 
-// Variables tracked during play (affection points, flags, etc.)
-export const INITIAL_STATS = { affection: 0 };
+// Variables tracked during play (points, player name, flags, etc.)
+export const INITIAL_STATS = { affection: 0, playerName: "" };
 
 // POINT-BASED ROUTING
 // Any `next` can be a function that receives the stats and returns a scene id.

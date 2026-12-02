@@ -8,6 +8,7 @@ const flat = (color) => () => (
 
 export const BACKGROUNDS = {
   menu: flat("#334"),
+  menu2: flat("#334"),
   map:  flat("#343"),
   Office: flat("#433"),
   park: flat("#344"),
