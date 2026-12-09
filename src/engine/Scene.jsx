@@ -1,16 +1,26 @@
+import { useState } from "react";
 import Choices from "../components/Choices";
 import QuestionBox from "../components/QuestionBox";
 import Hotspots from "../components/Hotspots";
 import TextAnswer from "../components/TextAnswer";
+import DocPanel from "../components/DocPanel";
+import Phone from "../components/Phone";
+import Meter from "../components/Meter";
 import { matches } from "./matches";
 import { BACKGROUNDS } from "../data/backgrounds";
 import { CHARACTERS } from "../data/characters";
+import { PHONE } from "../data/phone";
+
+// Scene types that get the chatbot button (not the menus, not the endings)
+const CHATBOT_TYPES = ["map", "quiz", "text"];
 
 /* SCENE RENDERER
    Builds each scene out of stacked layers: background -> characters ->
-   hotspots -> UI -> overlay. To add a new scene type, add a block below. */
-export default function Scene({ scene, stats, goTo }) {
+   hotspots -> UI -> controls (home / chatbot buttons) -> chatbot popup.
+   To add a new scene type, add a block below. */
+export default function Scene({ scene, stats, goTo, showHome, delta }) {
   const Background = BACKGROUNDS[scene.background] || (() => null);
+  const [phoneOpen, setPhoneOpen] = useState(false);
 
   // Lets any text field in the scene data be a string OR a function of the stats
   // e.g. question: (stats) => `Nice to meet you, ${stats.playerName}.`
@@ -19,6 +29,8 @@ export default function Scene({ scene, stats, goTo }) {
   // Called when any button / hotspot is clicked:
   // adds points (effects), writes values (set), resets (reset), then changes scene (next)
   const pick = (item) => goTo(item.next, item.effects, item.reset, item.set);
+
+  const hasChatbot = CHATBOT_TYPES.includes(scene.type);
 
   return (
     <div className="scene">
@@ -38,10 +50,14 @@ export default function Scene({ scene, stats, goTo }) {
 
       {/* LAYER 4: UI on top (question, choices, menus) */}
       <div className="layer layer-ui">
+        {/* MENU SCENE: optional big `title`, optional normal `text`, buttons.
+            low: true puts the buttons lower on the screen; small: true shrinks the text;
+            textAtBottom: true puts the text under the picture */}
         {scene.type === "menu" && (
           <>
-            <div className="menu-title">{t(scene.title)}</div>
-            <div className="menu-buttons">
+            {scene.title && <div className="menu-title">{t(scene.title)}</div>}
+            {scene.text && <QuestionBox small={scene.small} bottom={scene.textAtBottom}>{t(scene.text)}</QuestionBox>}
+            <div className={`menu-buttons${scene.low ? " low" : ""}${scene.textAtBottom ? " lowest" : ""}`}>
               {scene.buttons.map((b, i) => (
                 <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
               ))}
@@ -49,7 +65,7 @@ export default function Scene({ scene, stats, goTo }) {
           </>
         )}
 
-        {scene.type === "map" && <QuestionBox>{t(scene.prompt)}</QuestionBox>}
+        {scene.type === "map" && <QuestionBox small>{t(scene.prompt)}</QuestionBox>}
 
         {scene.type === "quiz" && (
           <>
@@ -58,12 +74,15 @@ export default function Scene({ scene, stats, goTo }) {
           </>
         )}
 
-        {/* TYPED-ANSWER SCENE: first answer whose `match` fits wins, else `fallback` */}
+        {/* TYPED-ANSWER SCENE: first answer whose `match` fits wins, else `fallback`.
+            `extra` adds buttons next to the input (e.g. "I don't know"). */}
         {scene.type === "text" && (
           <>
             <QuestionBox>{t(scene.question)}</QuestionBox>
             <TextAnswer
               placeholder={scene.placeholder}
+              extra={scene.extra}
+              onPick={pick}
               onSubmit={(typed) =>
                 pick(scene.answers.find((a) => matches(a.match, typed)) || scene.fallback)
               }
@@ -71,11 +90,12 @@ export default function Scene({ scene, stats, goTo }) {
           </>
         )}
 
-        {/* NAME SCENE: text + input; the typed name is saved in stats.playerName,
-            then we go to `next` (a scene id OR a function (stats) => sceneId) */}
+        {/* NAME SCENE: scrollable black-on-white document + name input; the typed
+            name is saved in stats.playerName, then we go to `next`
+            (a scene id OR a function (stats) => sceneId) */}
         {scene.type === "name" && (
           <>
-            <QuestionBox>{t(scene.text)}</QuestionBox>
+            <DocPanel text={t(scene.text)} />
             <TextAnswer
               placeholder={scene.placeholder || "Your name..."}
               onSubmit={(typed) =>
@@ -88,26 +108,63 @@ export default function Scene({ scene, stats, goTo }) {
         {/* CUSTOM SCENE: free JSX for one-off scenes (scene file must be .jsx) */}
         {scene.type === "custom" && scene.render({ stats, pick })}
 
+        {/* ENDING: a title + text card, or (email: true) just the background image */}
         {scene.type === "end" && (
-          <>
-            <div className="menu-title">{t(scene.title)}</div>
-            <QuestionBox>{t(scene.text)}</QuestionBox>
-            <div className="menu-buttons">
+          scene.email ? (
+            <div className="email-back">
               {scene.buttons.map((b, i) => (
                 <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
               ))}
             </div>
-          </>
+          ) : (
+            <div className="end-wrap">
+              <div className="end-card">
+                <div className="end-title">{t(scene.title)}</div>
+                <div className="end-text">{t(scene.text)}</div>
+              </div>
+              <div className="end-buttons">
+                {scene.buttons.map((b, i) => (
+                  <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
+                ))}
+              </div>
+            </div>
+          )
         )}
       </div>
 
-      {/* LAYER 5: overlay (vignette, dialogue effects, debug info...) */}
-      <div className="layer layer-overlay">
-        {/* Example debug display: remove when you don't need it */}
-        <div style={{ position: "absolute", right: 8, top: 4, fontSize: 12, opacity: 0.6 }}>
-          {stats.playerName ? stats.playerName + " · " : ""}affection: {stats.affection}
-        </div>
+      {/* LAYER 5: controls that stay on every page: home (top left), points meter (left), chatbot (bottom right) */}
+      <div className="layer layer-controls">
+        {scene.type === "quiz" && <Meter points={stats.points} delta={delta} />}
+        {showHome && (
+          <button className="home-btn" aria-label="Home" title="Back to the first page"
+                  onClick={() => goTo("menu", null, true)}>
+            <svg viewBox="0 0 24 24" width="62%" height="62%" fill="none" stroke="currentColor"
+                 strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 11.5 12 4l9 7.5" /><path d="M5.5 10v10h13V10" /><path d="M10 20v-6h4v6" />
+            </svg>
+          </button>
+        )}
+        {hasChatbot && (
+          <button className="chat-btn" aria-label="Ask Chatbot" title="Ask Chatbot"
+                  onClick={() => setPhoneOpen(true)}>
+            <svg viewBox="0 0 24 24" width="52%" height="52%" fill="none" stroke="currentColor"
+                 strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z" />
+              <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" strokeWidth="2.6" />
+            </svg>
+            <span>Ask Chatbot</span>
+          </button>
+        )}
       </div>
+
+      {/* LAYER 6: Chris's phone. Click anywhere to close it. */}
+      {phoneOpen && (
+        <Phone
+          phone={scene.phone || PHONE.fallback}
+          onClose={() => setPhoneOpen(false)}
+          onGo={pick}
+        />
+      )}
     </div>
   );
 }

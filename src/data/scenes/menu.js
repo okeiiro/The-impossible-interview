@@ -1,15 +1,16 @@
 import { matches } from "../../engine/matches";
+import { PHONE } from "../phone";
 
 // Names that unlock the secret ending right after being typed.
 // Accepts the same rules as `matches`: "text", ["a", "b"], /regex/, or a function.
-const SECRET_NAMES = ["alice"];
+const SECRET_NAMES = [/baites/];   // script: the name "Baites" leads to Ending 3
 
 export const menuScenes = {
   // ---------- MAIN MENU ----------
   menu: {
     type: "menu",
     background: "menu",
-    title: "My Quiz Game",
+    title: "The Impossible Interview",
     buttons: [{ text: "Start", next: "menu2" }],
   },
 
@@ -19,24 +20,64 @@ export const menuScenes = {
   menu2: {
     type: "name",
     background: "menu",
-    text:
-      "Good morning. It is a beautiful day to seize a wonderful corporate opportunity. " +
-      "After 1248 different applications, you were finally greeted with a different type of " +
-      "automatically generated email. One that only the lucky CVs with the correct key words " +
-      "the AI algorithms deemed worthy were allowed to receive. You must get up and get ready " +
-      "to finally meet a human flesh entity. Please enter your name:",
-    placeholder: "Your name...",
-    next: (stats) => (matches(SECRET_NAMES, stats.playerName) ? "secret_scene" : "map1"),
+    text: `JOB OFFER: RAINFOREST CLOUD BRANCH
+
+A company that started from a small little business in southern San Francisco. It is a for profit cloud service that intends to have more sustainable and ethical  data centers.  Our values are reflected in our company name where we work to help relocate our cloud infrastructures to the rainforest biomes where the sound can’t be heard by local communities and where water and resources are plentiful. This department is in a beautiful environment surrounded by nature and for nature. It allows for many never seen before species to be seen in local controlled areas. 
+JOB DESCRIPTION
+
+Long-term growth leads to business success — and here at Rainforest Cloud Branch, we welcome prospective team members who can help push our vision forward. 
+We’re currently searching for an experienced Business Operations Associate and Coordination Analyst who can partner with multiple departments to drive measurable results that benefit our business. This will include a great time commitment and love of the craft.  Our ideal candidate is multifaceted and able to implement an effective approach that expands our reach, improves client relationships, saves the planet, trains our members and computes our findings. They will also actively seek to boost our revenue and our social standing by willingly complying to our diverse systems set in place by the higher ups. It is imperative that this position goes to a highly qualified young person who can speak and advocate for members of their unique community. 
+
+SKILLS & QUALIFICATIONS
+• Clear verbal and written communication in English, German, Chinese, French, and Hebrew
+• Enthusiasm for the company and its infinite growth potential
+• Love for a family-style work environment
+• High motivation to collaborate with shareholders and provide a cushion for our wonderful CEO
+• Willingness to take responsibility for risks taken by the CEO and his collaborators
+• Love yourself, but love the job more
+• Be ready to always choose Phill Baites as he becomes your new father figure
+• Always smile and come to work with a happy attitude
+• High support for the free market economy
+• Relationships between colleagues are strictly prohibited without higher up approval 
+
+REQUIRED QUALIFICATIONS
+• Organizational and problem-solving skills
+• Knowledge in: Rust, Python, Go, Java, C#, OCaml, COBOL, Fortran, Arch, Plankalkül, and Prolog
+• Educational background in at least 3 of the following: Business, Computer Science, Electronics, Communications, Language & Literature, Gender Studies, Cooking, or Data Science
+
+PREFERRED QUALIFICATIONS
+• Culinary expertise
+• Hydraulic craftsmanship`,   // shown as a scrollable black-on-white document (see DocPanel)
+    placeholder: "Enter Your Name",
+    next: (stats) => (matches(SECRET_NAMES, stats.playerName) ? "ending_daddy" : "menu3"),
+  },
+
+  menu3: {
+    type: "menu",
+    background: "room",
+    text: "Good morning. It is a beautiful day to seize a wonderful corporate opportunity. After 10000 different applications you were finally greeted with a different type of automatically generated email. One that only the lucky CVs with the correct key words the AI overlord deemed worthy were allowed to receive. You must get up and get ready to finally meet a human entity. Let’s get going, we shouldn't be late.",
+    low: true,                                   // button placed lower on the screen
+    buttons: [{ text: "Next", next: "menu4" }],
+  },
+
+  menu4: {
+    type: "menu",
+    background: "invitation",
+    small: true,
+    low: true,
+    buttons: [{ text: "Confirm", next: "map1" }],
   },
 
   // ---------- CLICKABLE MAP SCENE (no answer options, click a spot to move on) ----------
   map1: {
     type: "map",
     background: "map",
-    prompt: "You can still change your mind.",
+    phone: PHONE.outside,
+    prompt:
+      "One way leads to financial freedom and a wonderful desk job with almost human benefits and the other leads to certain jobless doom. Another type of freedom I suppose.\n\nThere's nothing LEFT but you to go RIGHT to your future employment",
     hotspots: [
-      { label: "Office", x: 10, y: 40, w: 25, h: 30, next: "q1" },
-      { label: "Escape", x: 60, y: 40, w: 25, h: 30, next: "q1" },
+      { label: "Left",  x: 14, y: 58, w: 24, h: 34, next: "ending_free" },
+      { label: "Right", x: 62, y: 58, w: 24, h: 34, next: "building" },
     ],
   },
 };

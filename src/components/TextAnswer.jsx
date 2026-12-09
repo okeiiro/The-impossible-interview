@@ -1,7 +1,8 @@
 import { useState } from "react";
 
 // Text box + submit button. Calls onSubmit(text) when clicked or Enter is pressed.
-export default function TextAnswer({ placeholder, onSubmit }) {
+// `extra` = optional extra buttons next to it: [{ text, next, effects }] -> onPick(button)
+export default function TextAnswer({ placeholder, onSubmit, extra = [], onPick }) {
   const [text, setText] = useState("");
   const submit = () => { if (text.trim()) onSubmit(text); };
   return (
@@ -16,6 +17,9 @@ export default function TextAnswer({ placeholder, onSubmit }) {
         onKeyDown={(e) => e.key === "Enter" && submit()}
       />
       <button className="choice" onClick={submit}>OK</button>
+      {extra.map((b, i) => (
+        <button key={i} className="choice" onClick={() => onPick(b)}>{b.text}</button>
+      ))}
     </div>
   );
 }

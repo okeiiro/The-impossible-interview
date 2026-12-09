@@ -1,24 +1,38 @@
-/* BACKGROUNDS
-   A background is just a React component. Put anything in here:
-   a CSS gradient, an <img>, an inline <svg> drawing, a <canvas>...
-   Scenes refer to them by name (see "background" in the scene files). */
+import officePng from "../assets/backgrounds/_HR.png";
+import mapPng from "../assets/backgrounds/_background2.png";
+import menuPng from "../assets/backgrounds/menubg.png";
+import invitationSvg from "../assets/backgrounds/Invitation.svg";
+import endingGood from "../assets/backgrounds/ending-good.svg";
+import endingBad from "../assets/backgrounds/ending-bad.svg";
+import endingMid from "../assets/backgrounds/ending-mid.svg";
+import roomPng from "../assets/backgrounds/_background1.png";
+import lockPng from "../assets/backgrounds/_background3.png";
+
 const flat = (color) => () => (
   <div style={{ width: "100%", height: "100%", background: color }} />
 );
 
-export const BACKGROUNDS = {
-  menu: flat("#334"),
-  menu2: flat("#334"),
-  map:  flat("#343"),
-  Office: flat("#433"),
-  park: flat("#344"),
-  end:  flat("#222"),
+// A background built from an image file
+const image = (src) => () => (
+  <img
+    src={src}
+    alt=""
+    draggable={false}
+    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+  />
+);
 
-  // Example of a drawn SVG background (uncomment to try):
-  // sunset: () => (
-  //   <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" style={{ width: "100%", height: "100%" }}>
-  //     <rect width="160" height="90" fill="orange" />
-  //     <circle cx="80" cy="60" r="20" fill="yellow" />
-  //   </svg>
-  // ),
+export const BACKGROUNDS = {
+  menu:   image(menuPng),
+  room:   image(roomPng),
+  lock:   image(lockPng),
+  invitation:   image(invitationSvg),
+  map:    image(mapPng),
+  cafe:   flat("#433"),
+  endgood:    image(endingGood),
+  endbad:    image(endingBad),
+  endmid:    image(endingMid),
+
+  office: image(officePng),   // ← used by background: "office"
+  park:   image(mapPng),     // ← used by background: "park"
 };

@@ -7,6 +7,7 @@ import { START_SCENE, INITIAL_STATS } from "./data/routing";
 export default function Game() {
   const [sceneId, setSceneId] = useState(START_SCENE);
   const [stats, setStats] = useState(INITIAL_STATS);
+  const [delta, setDelta] = useState(0);   // points gained / lost by the last answer (for the meter)
 
   // Move to another scene.
   //   next    : a scene id OR a function (stats) => sceneId (receives the NEW stats)
@@ -24,6 +25,7 @@ export default function Game() {
         newStats[k] = (newStats[k] || 0) + effects[k];
     }
     setStats(newStats);
+    setDelta(reset ? 0 : (effects && effects.points) || 0);
 
     // 2. resolve where to go (fixed id, or decided by the stats)
     setSceneId(typeof next === "function" ? next(newStats) : next);
@@ -35,7 +37,7 @@ export default function Game() {
   return (
     <div className="stage">
       {/* key={sceneId} remounts the scene so the fade-in animation replays */}
-      <Scene key={sceneId} scene={scene} stats={stats} goTo={goTo} />
+      <Scene key={sceneId} scene={scene} stats={stats} goTo={goTo} showHome={sceneId !== START_SCENE} delta={delta} />
     </div>
   );
 }

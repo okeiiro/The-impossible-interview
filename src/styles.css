@@ -12,6 +12,7 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   aspect-ratio: 16 / 9;
   margin: 0 auto; top: 50%; transform: translateY(-50%);
   background: #222; color: #fff;
+  container-type: inline-size;   /* lets text use cqw = % of the stage width */
 }
 
 /* LAYERS: each is a full-size absolute box stacked by z-index.
@@ -22,14 +23,19 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .layer-hotspots   { z-index: 2; }
 .layer-ui         { z-index: 3; pointer-events: none; }   /* children re-enable pointer events */
 .layer-overlay    { z-index: 4; pointer-events: none; }
+.layer-controls   { z-index: 5; pointer-events: none; }
 
 /* Question box: sits on top of the background as its own element */
 .question {
-  position: absolute; left: 5%; right: 5%; top: 6%;
-  padding: 2% 3%; background: rgba(0,0,0,.55);
+  position: absolute; left: 5%; right: 5%; top: 8%;
+  padding: 1.3% 2.2%; background: rgba(0,0,0,.55);
   border: 1px solid #fff5; border-radius: 8px;
-  font-size: clamp(14px, 2.4vw, 28px); pointer-events: auto;
+  font-size: clamp(15px, 1.75cqw, 26px); line-height: 1.35;
+  white-space: pre-line; pointer-events: auto;
 }
+.question.bottom { top: 76%; }
+.question.medium { font-size: clamp(15px, 1.35cqw, 20px); }
+.question.small { font-size: clamp(15px, 1.1cqw, 16px); }
 
 /* Answer buttons container */
 .choices {
@@ -38,12 +44,16 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 }
 .choice {
   pointer-events: auto; cursor: pointer; text-align: left;
-  padding: 1.2% 2%; margin-bottom: 1%;
-  background: rgba(255,255,255,.15); color: #fff;
+  padding: .7% 1.6%; margin-bottom: .7%;
+  background: rgba(2, 8, 19, 0.55); color: #ffffff;
   border: 1px solid #fff8; border-radius: 6px;
-  font-size: clamp(12px, 1.9vw, 22px);
+  font-size: clamp(13px, 1.35cqw, 20px); line-height: 1.3;
 }
-.choice:hover { background: rgba(255,255,255,.35); }
+/* longer answers: smaller, wrapped on several lines (still readable) */
+.choice.medium { font-size: clamp(13px, 1.15cqw, 17px); line-height: 1.35; }
+.choice.long   { font-size: clamp(13px, .98cqw, 15px); line-height: 1.4; }
+.choice::placeholder { color: rgba(255,255,255,.75); }
+.choice:hover { background: rgba(255,255,255,.35); color:rgba(0, 0, 0, 1) }
 
 /* Clickable zone for map scenes (position given in % by the scene data) */
 .hotspot {
@@ -51,13 +61,31 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   border: 2px dashed #fff8; border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   background: rgba(255,255,255,.08); color: #fff;
-  font-size: clamp(11px, 1.6vw, 20px);
+  font-size: clamp(13px, 1.5cqw, 20px);
 }
 .hotspot:hover { background: rgba(255,255,255,.3); }
 
 .menu-title { position: absolute; top: 25%; width: 100%; text-align: center;
-              font-size: clamp(24px, 6vw, 72px); }
-.menu-buttons { position: absolute; top: 55%; width: 100%; text-align: center; pointer-events: auto; }
+              font-size: clamp(24px, 6vw, 72px); font-family: nunito; color: #004FCB;}
+.menu-buttons { position: relative; top: 55%; width: 100%; text-align: center; pointer-events: auto; color: rgba(49, 92, 233, 0.333); }
+
+.menu-buttons.low { top: 82%; }
+.menu-buttons.low.lowest { top: 90%; }
+.menu-buttons .choice {
+  font-size: clamp(13px, 1.5cqw, 22px); padding: .8% 2.4%;
+  background: #004FCB;                /* button fill */
+  color: #ffffff;                        /* button text */
+  border: 0px solid #ffffff;   
+    border-radius: 15px;
+       /* outline */
+}
+.menu-buttons .choice:hover {
+  background: #003A9B;                /* color when the mouse is over it */
+  color: #ffffff;
+}
+/* Separate button group, below the main menu buttons */
+
+
 
 /* SCENE TRANSITION: the scene wrapper fades in each time the scene changes */
 .scene { position: absolute; inset: 0; animation: fadeIn .4s ease; }
@@ -66,3 +94,122 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 /* Example reusable animations: add class names to elements via scene data */
 .anim-bounce { animation: bounce 1s infinite; }
 @keyframes bounce { 50% { transform: translateY(-3%); } }
+
+
+/* ---------- NAME SCENE: scrollable white document ---------- */
+.doc-panel {
+  position: absolute; left: 12%; right: 12%; top: 8%; bottom: 20%;
+  overflow-y: auto; pointer-events: auto;
+  background: #fff; color: #000; border-radius: 8px; border: 1px solid #0003;
+  padding: 2% 3%; font-size: clamp(13px, 1.2cqw, 17px); line-height: 1.45;
+}
+.doc-heading { font-weight: 800; margin-top: .9em; }
+.doc-line { white-space: pre-wrap; }
+
+/* ---------- HOME + CHATBOT BUTTONS ---------- */
+.home-btn, .chat-btn {
+  position: absolute; pointer-events: auto; cursor: pointer; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #fff9; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.home-btn {
+  left: 1.2%; top: 2%; width: clamp(28px, 3.4cqw, 48px); aspect-ratio: 1;
+  border-radius: 50%; background: rgba(0,0,0,.6);
+}
+.home-btn:hover { background: #003A9B; }
+.chat-btn {
+  right: 1.5%; bottom: 2.5%; width: clamp(44px, 5.2cqw, 72px); aspect-ratio: 1;
+  border-radius: 50%; background: #D97757; flex-direction: column; gap: 0;
+}
+.chat-btn:hover { background: #bc6a4f; }
+.chat-btn span {
+  position: absolute; top: 105%; white-space: nowrap; color: #fff;
+  font-size: clamp(9px, .8cqw, 12px); text-shadow: 0 1px 3px #000;
+}
+
+/* ---------- CHRIS'S PHONE POPUP ---------- */
+.phone-backdrop {
+  position: absolute; inset: 0; z-index: 6; cursor: pointer;
+  background: rgba(0,0,0,.5); animation: fadeIn .2s ease;
+}
+.phone {
+  position: absolute; right: 9%; top: 6%; bottom: 6%; width: 23cqw;
+  background: #f4f6fb; color: #111; border: .5cqw solid #0b0e14; border-radius: 2.4cqw;
+  box-shadow: 0 10px 40px rgba(0,0,0,.6); overflow: hidden;
+  display: flex; flex-direction: column; animation: phoneUp .25s ease;
+}
+@keyframes phoneUp { from { transform: translateY(6%); opacity: 0; } to { transform: none; opacity: 1; } }
+.phone-notch { align-self: center; width: 28%; height: 2.2%; min-height: 8px; background: #0b0e14; border-radius: 0 0 10px 10px; flex: none; }
+.phone-header {
+  flex: none; display: flex; align-items: center; gap: 3%;
+  padding: 4% 5% 3%; background: #D97757; color: #fff;
+}
+.phone-avatar {
+  width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: #fff; color: #D97757;
+  display: grid; place-items: center; font-weight: 800; font-size: 1.4cqw;
+}
+.phone-name { font-weight: 800; letter-spacing: .12em; font-size: clamp(12px, 1.3cqw, 18px); }
+.phone-body {
+  flex: 1; overflow-y: auto; padding: 4%; display: flex; flex-direction: column; gap: 1.6%;
+}
+.bubble {
+  align-self: flex-start; max-width: 92%; padding: 3% 4%;
+  background: #fff; border: 1px solid #d5dbea; border-radius: 4px 14px 14px 14px;
+  font-size: clamp(11px, 1.05cqw, 15px); line-height: 1.4; white-space: pre-line;
+  animation: bubbleIn .25s ease;
+}
+.bubble.small { font-size: clamp(9px, .82cqw, 12px); line-height: 1.35; }
+.bubble.system { background: #e9ebf0; color: #7a2323; font-family: monospace; border-style: dashed; }
+@keyframes bubbleIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.phone-footer { flex: none; padding: 3% 5% 4%; border-top: 1px solid #d5dbea; background: #fff; text-align: center; }
+.phone-hint { font-size: clamp(9px, .8cqw, 12px); color: #7b8396; }
+.phone-buttons { display: flex; gap: 4%; justify-content: center; }
+.phone-buttons button {
+  cursor: pointer; flex: 1; padding: 3%; border: 0; border-radius: 999px;
+  background: #D97757; color: #fff; font-size: clamp(11px, 1.05cqw, 15px);
+}
+.phone-buttons button:hover { background: #bc6a4f }
+
+/* ---------- ENDINGS ---------- */
+.end-wrap {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4%; text-align: center;
+}
+.end-card {
+  pointer-events: auto; max-width: 64%; padding: 2.4% 3.4%;
+  background: rgba(0,0,0,.62); border: 1px solid #fff5; border-radius: 10px;
+}
+.end-title { font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(14px, 2.6cqw, 38px); margin-bottom: 1.6%; }
+.end-text { font-size: clamp(10px, 1.4cqw, 20px); line-height: 1.45; white-space: pre-line; }
+.end-buttons, .email-back { pointer-events: auto; }
+.email-back { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; }
+.end-buttons .choice, .email-back .choice {
+  background: #004FCB; border: 0; border-radius: 15px; margin: 0;
+  font-size: clamp(12px, 1.5cqw, 22px); padding: .8cqw 2.4cqw; text-align: center;
+}
+.end-buttons .choice:hover, .email-back .choice:hover { background: #003A9B; color: #fff; }
+
+
+/* ---------- POINTS METER (left, vertical) ---------- */
+.meter {
+  position: absolute; left: 1.4%; top: 24%; bottom: 24%; width: clamp(30px, 2cqw, 48px);
+  display: flex; flex-direction: column; align-items: center; gap: 1.5%;
+  padding: 1.2% 0; background: rgba(0,0,0,.6); border: 1px solid #fff6; border-radius: 999px;
+  pointer-events: none; color: #fff;
+}
+.meter-value { font-weight: 800; font-size: clamp(11px, 1.15cqw, 17px); }
+.meter-label { font-size: clamp(8px, .7cqw, 11px); letter-spacing: .1em; opacity: .8; }
+.meter-track { position: relative; flex: 1; width: 34%; background: #fff2; border-radius: 999px; }
+.meter-zero { position: absolute; left: -45%; right: -45%; top: 50%; height: 2px; background: #fffc; }
+.meter-fill { position: absolute; left: 0; right: 0; transition: height .7s ease; }
+.meter-fill.up   { background: #3dd9dc; border-radius: 999px 999px 0 0; box-shadow: 0 0 8px #3ddcd4aa; }
+.meter-fill.down { background: #ff7552; border-radius: 0 0 999px 999px; box-shadow: 0 0 8px #ff8052aa; }
+.meter-badge {
+  position: absolute; left: 150%; transform: translateY(-50%); white-space: nowrap;
+  padding: .15em .5em; border-radius: 6px; font-weight: 800; font-size: clamp(11px, 1.1cqw, 16px);
+  animation: badgeIn .3s ease, badgeOut .4s ease 1.8s forwards;
+}
+.meter-badge.up   { background: #1b7f7c; }
+.meter-badge.down { background: #b35c1e; }
+@keyframes badgeIn  { from { opacity: 0; transform: translate(-30%, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+@keyframes badgeOut { to { opacity: 0; } }

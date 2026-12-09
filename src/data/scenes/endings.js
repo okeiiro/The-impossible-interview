@@ -1,34 +1,53 @@
-/* ENDINGS (chosen by endingByPoints in data/routing.js)
-   Each ending is its own scene, so it can have its own background,
-   characters and animations. `reset: true` clears the points on restart. */
+/* ENDINGS
+   Text endings (1-5) show a title + text card. The three final endings (6-8,
+   reached through endingByPoints in data/routing.js) are just the email image
+   background + a "Back to menu" button (`type: "end"` with `email: true`).
+   `reset: true` clears the points on restart. */
+const back = [{ text: "Back to menu", next: "menu", reset: true }];
+
 export const endingScenes = {
-  ending_good: {
+  // ---------- 1-5: text endings ----------
+  ending_ai: {
     type: "end",
-    background: "end",
-    characters: [{ id: "girl", x: 40 }],
-    title: "Good Ending",
-    text: (stats) => `She says yes! Final affection: ${stats.affection}`,
-    buttons: [{ text: "Back to menu", next: "menu", reset: true }],
+    background: "map",
+    title: "Ending 1: AI stole your job and cognitive thinking",
+    text: "You have lost all cognitive function or were simply trying to piss me off. Either way you\nDON'T GET THE JOB",
+    buttons: back,
   },
-  ending_neutral: {
+  ending_free: {
     type: "end",
-    background: "end",
-    title: "Neutral Ending",
-    text: (stats) => `You part as friends. Final affection: ${stats.affection}`,
-    buttons: [{ text: "Back to menu", next: "menu", reset: true }],
+    background: "room",
+    title: "Ending 2: Free?",
+    text: "It's dark, scary and a little nauseating but you're Free? You truly are one liberated individual or unable to think for yourself.",
+    buttons: back,
   },
-  ending_bad: {
+  ending_daddy: {
     type: "end",
-    background: "end",
-    title: "Bad Ending",
-    text: (stats) => `  You got lost and missed the interview. Final points: ${stats.affection}`,
-    buttons: [{ text: "Back to menu", next: "menu", reset: true }],
+    background: "office",
+    title: "Ending 3: Daddy’s favourite",
+    text: "CONGRATULATIONS DARLING YOU ARE THE EXACT CANDIDATE WE ARE LOOKING FOR DOWN TO YOUR GENES. THE BLOOD THAT RUNS THROUGH YOU IS THE BLOOD THIS COMPANY IS MADE FOR. YOU WILL BE SHOOTING THROUGH THAT GLASS CEILING ANY TIME WITH YOUR EXPERTISE AND HOME LIFE.",
+    buttons: back,
   },
-  secret_scene: {
+  ending_honesty: {
     type: "end",
-    background: "end",
-    title: "Secret Ending",
-    text: "You got the job!",
-    buttons: [{ text: "Back to menu", next: "menu", reset: true }],
+    background: "menu",
+    title: "Ending 4: Honesty",
+    text: "Honesty is highly valued at our company. Unfortunately our organization and attentiveness are appreciated more… You don’t get the job….",
+    buttons: back,
   },
+  ending_deception: {
+    type: "end",
+    background: "map",
+    title: "Ending 5: Deception",
+    text: "Deception is only valued in senior positions at our company. Unfortunately this is an entry level position that requires 5 years of extensive experience.",
+    buttons: back,
+  },
+
+  // ---------- 6-8: email endings, chosen by points ----------
+  // Ending 6: you were perfect... but so was someone else
+  ending_neutral: { type: "end", email: true, background: "endmid", buttons: back },
+  // Ending 7: WCOAT - Worst Candidate Of All Time
+  ending_worst: { type: "end", email: true, background: "endbad", buttons: back },
+  // Ending 8: you got the job (perfect score)
+  ending_job: { type: "end", email: true, background: "endgood", buttons: back },
 };
