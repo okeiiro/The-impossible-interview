@@ -10,7 +10,9 @@ export const menuScenes = {
   menu: {
     type: "menu",
     background: "menu",
-    title: "The Impossible Interview",
+    title: "The Impossible Interview*",
+    center: true,                       // title + Start in the middle of the screen
+    cornerText: "*All the questions are inspired by real life interviews",
     buttons: [{ text: "Start", next: "menu2" }],
   },
 
@@ -56,16 +58,18 @@ PREFERRED QUALIFICATIONS
     type: "menu",
     background: "room",
     text: "Good morning. It is a beautiful day to seize a wonderful corporate opportunity. After 10000 different applications you were finally greeted with a different type of automatically generated email. One that only the lucky CVs with the correct key words the AI overlord deemed worthy were allowed to receive. You must get up and get ready to finally meet a human entity. Let’s get going, we shouldn't be late.",
-    low: true,                                   // button placed lower on the screen
-    buttons: [{ text: "Next", next: "menu4" }],
+    // one-option choice box instead of a Next button (placeholder monologue, rewrite it)
+    choices: [
+      { text: "*stares at the ceiling* Okay. Deep breath. Shirt, coffee, résumé. How hard can one interview be?", next: "menu4" },
+    ],
   },
 
   menu4: {
     type: "menu",
     background: "invitation",
-    small: true,
-    low: true,
-    buttons: [{ text: "Confirm", next: "map1" }],
+    choices: [
+      { text: "I should probably send the confirmation e-mail right now and head out for the interview", next: "map1" },
+    ],
   },
 
   // ---------- CLICKABLE MAP SCENE (no answer options, click a spot to move on) ----------
@@ -76,8 +80,8 @@ PREFERRED QUALIFICATIONS
     prompt:
       "One way leads to financial freedom and a wonderful desk job with almost human benefits and the other leads to certain jobless doom. Another type of freedom I suppose.\n\nThere's nothing LEFT but you to go RIGHT to your future employment",
     hotspots: [
-      { label: "Left",  x: 14, y: 58, w: 24, h: 34, next: "ending_free" },
-      { label: "Right", x: 62, y: 58, w: 24, h: 34, next: "building" },
+      { label: "Left",  arrow: "left",  x: 14, y: 58, w: 24, h: 34, next: "ending_free" },
+      { label: "Right", arrow: "right", x: 62, y: 58, w: 24, h: 34, next: "building" },
     ],
   },
 };

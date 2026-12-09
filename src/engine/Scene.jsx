@@ -50,18 +50,24 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
 
       {/* LAYER 4: UI on top (question, choices, menus) */}
       <div className="layer layer-ui">
-        {/* MENU SCENE: optional big `title`, optional normal `text`, buttons.
+        {/* MENU SCENE: optional big `title`, optional normal `text`, `choices` or `buttons`.
+            center: true puts the title and buttons in the middle of the screen.
             low: true puts the buttons lower on the screen; small: true shrinks the text;
             textAtBottom: true puts the text under the picture */}
         {scene.type === "menu" && (
           <>
-            {scene.title && <div className="menu-title">{t(scene.title)}</div>}
+            {scene.title && <div className={`menu-title${scene.center ? " center" : ""}`}>{t(scene.title)}</div>}
+            {scene.cornerText && <div className="corner-text">{scene.cornerText}</div>}   {/* <- add this */}
             {scene.text && <QuestionBox small={scene.small} bottom={scene.textAtBottom}>{t(scene.text)}</QuestionBox>}
-            <div className={`menu-buttons${scene.low ? " low" : ""}${scene.textAtBottom ? " lowest" : ""}`}>
-              {scene.buttons.map((b, i) => (
-                <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
-              ))}
-            </div>
+            {/* `choices` = a normal answer box (same as the interview). `buttons` = round menu buttons. */}
+            {scene.choices && <Choices choices={scene.choices} onPick={pick} />}
+            {scene.buttons && (
+              <div className={`menu-buttons${scene.low ? " low" : ""}${scene.textAtBottom ? " lowest" : ""}${scene.center ? " center" : ""}`}>
+                {scene.buttons.map((b, i) => (
+                  <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
+                ))}
+              </div>
+            )}
           </>
         )}
 

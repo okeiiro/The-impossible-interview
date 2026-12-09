@@ -55,6 +55,14 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .choice::placeholder { color: rgba(255,255,255,.75); }
 .choice:hover { background: rgba(255,255,255,.35); color:rgba(0, 0, 0, 1) }
 
+
+/* small black text in the bottom right corner */
+.corner-text {
+  position: absolute; right: 3%; bottom: 3%;
+  color: #000;
+  font-size: clamp(14px, 1.2cqw, 17px);
+  pointer-events: none;
+}
 /* Clickable zone for map scenes (position given in % by the scene data) */
 .hotspot {
   position: absolute; cursor: pointer;
@@ -65,8 +73,21 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 }
 .hotspot:hover { background: rgba(255,255,255,.3); }
 
+/* arrow hotspots: no box, just a big blue arrow */
+.hotspot.has-arrow { border: 0; background: none; }
+.hotspot .arrow {
+  width: clamp(48px, 7cqw, 110px); aspect-ratio: 1; fill: #004FCB;
+  stroke: #8397b6; stroke-width: 1; stroke-linejoin: round;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.55));
+  transition: transform .15s ease;
+}
+.hotspot.has-arrow:hover .arrow { transform: scale(1.15); }
+.hotspot.has-arrow:hover .arrow[style] { transform: scaleX(-1) scale(1.15); }
+
 .menu-title { position: absolute; top: 25%; width: 100%; text-align: center;
               font-size: clamp(24px, 6vw, 72px); font-family: nunito; color: #004FCB;}
+.menu-title.center { top: 34%; }
+.menu-buttons.center { top: 60%; }
 .menu-buttons { position: relative; top: 55%; width: 100%; text-align: center; pointer-events: auto; color: rgba(49, 92, 233, 0.333); }
 
 .menu-buttons.low { top: 82%; }
