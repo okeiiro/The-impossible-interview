@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Scene from "./engine/Scene";
+import Music from "./components/Music";
 import { SCENES } from "./data/scenes";
 import { START_SCENE, INITIAL_STATS } from "./data/routing";
 
@@ -36,6 +37,7 @@ export default function Game() {
 
   return (
     <div className="stage">
+      <Music />   {/* looping background music, plays through every scene */}
       {/* key={sceneId} remounts the scene so the fade-in animation replays */}
       <Scene key={sceneId} scene={scene} stats={stats} goTo={goTo} showHome={sceneId !== START_SCENE} delta={delta} />
     </div>

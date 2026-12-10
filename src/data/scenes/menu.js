@@ -57,10 +57,9 @@ PREFERRED QUALIFICATIONS
   menu3: {
     type: "menu",
     background: "room",
-    text: "Good morning. It is a beautiful day to seize a wonderful corporate opportunity. After 10000 different applications you were finally greeted with a different type of automatically generated email. One that only the lucky CVs with the correct key words the AI overlord deemed worthy were allowed to receive. You must get up and get ready to finally meet a human entity. Let’s get going, we shouldn't be late.",
-    // one-option choice box instead of a Next button (placeholder monologue, rewrite it)
+    text: "It is a beautiful day to seize a wonderful corporate opportunity. After 482 different applications you were finally greeted with a different type of automatically generated email. One that only the lucky CVs with the correct key words the AI overlord deemed worthy were allowed to receive. You must get up and get ready to finally meet a human entity. Let’s get going, we shouldn't be late.",
     choices: [
-      { text: "*stares at the ceiling* Okay. Deep breath. Shirt, coffee, résumé. How hard can one interview be?", next: "menu4" },
+      { text: "*Check e-mail*", next: "menu4" },
     ],
   },
 
@@ -68,7 +67,17 @@ PREFERRED QUALIFICATIONS
     type: "menu",
     background: "invitation",
     choices: [
-      { text: "I should probably send the confirmation e-mail right now and head out for the interview", next: "map1" },
+      { text: "I should probably send the confirmation e-mail and head out", next: "menu5" },
+    ],
+  },
+
+    menu5: {
+    type: "map",
+    background: "room",
+    prompt:"",
+    phone: PHONE.outside,
+      hotspots: [
+      { label: "Outside",  arrow: "left",  x: 1, y: 58, w: 24, h: 34, next: "map1" },
     ],
   },
 

@@ -38,8 +38,8 @@ const QUESTIONS = [
     phone: PHONE.greet,
     choices: [
       a("Hello Mrs.Sanzamee *reach out to shake her hand*", 3),
-      a("Howdy m'lady *bows and tips hat*", 2),
-      a("*get on your knees* PLEASE PLEASE PLEASE I NEED THIS!!", 0),
+      a("Good morning... You look different from what I imagined", 2),
+      a("...", 0),
       a("Let’s cut the chase. I’m here to sign the contract", 2),
     ],
   },
@@ -48,19 +48,19 @@ const QUESTIONS = [
     phone: PHONE.about,
     choices: [
       // secret branch: Ending 3
-      a("I was born in a baby hospital down the road from my house. Well I guess at the time it wasn't my house... Because I wasn't born yet. Though when I was born then it became my house. My father is named Phil Baites .....", 0, { next: "ending_daddy" }),
-      a("Uhh…. I am a freshly graduated computer science student looking for a job after my masters. I have done 4 different internships as you can see. I am highly motivated to start out at a junior developer at your wonderful company.", 3),
-      a("I am a hard working individual who loves a challenge and wants to start working as soon as possible.", 2),
+      a("I was born in a baby hospital down the road from my house. My father is named Phil Baites-", 0, { next: "ending_daddy" }),
+      a("Uhh…. I am a freshly graduated computer science student looking for a job. I have done 4 different internships and I am highly motivated to work at Tropicalforest inc.", 0),
+      a("I am a hard working individual who believes in meritocracy, who's not afraid of challenge and wants to start working hard as soon as possible.", 3),
       a("I am me. philosophically physically me.", 0),
     ],
   },
   {
-    question: "Why do you want to work here?",
+    question: "Okay.. Why do you want to work here?",
     phone: PHONE.why,
     choices: [
-      a("Money and like a line on my CV", 0),
-      a("I would love to expand my horizons in a new office. I am straight out of masters and would love a job in your wonderful company. I was stoked at the fact I even managed to get this opportunity and I am simply here to seize it.", 3),
-      a("I just really need a job man. I am fit for the job and didn’t want to do a doctorate and prolong unemployment.", 2),
+      a("To contribute for the infinite growth of the company and work in a family environnement ", 3),
+      a("I would love to expand my horizons in a new office. I am straight out of masters and would love a job at your wonderful company.", 2),
+      a("I just really need a job! I am fit for the job and didn’t want to do a doctorate and prolong unemployment.", 0),
       // secret branch: Ending 2
       a("I don’t", 0, { next: "ending_free" }),
     ],
@@ -69,8 +69,8 @@ const QUESTIONS = [
     question: "Where do you see yourself in 5 years?",
     phone: PHONE.future,
     choices: [
-      a("Working here I hope *winks*", 2),
-      a("Anywhere that’s better than here frankly", 2),
+      a("Working here I hope *winks*", 0),
+      a("Climbing the corporate ladder and getting those promotions!", 2),
       a("I see myself married with 3 kids and a nice background. Maybe longer hair I’ve been meaning to grow it out but I always end up impulse cutting it. I also hope to have money to buy a house and you know normal stuff.", 0),
       a("I hope to be growing in my role and come out the top with profound knowledge", 3),
     ],
@@ -79,20 +79,20 @@ const QUESTIONS = [
     question: "What are your strengths?",
     phone: PHONE.strengths,
     choices: [
-      a("My greatest strength is my lack of weakness", 2),      // script said (1): read as -1
+      a("My greatest strength is my lack of weakness", 0),      // script said (1): read as -1
       a("These guns baby  MWAH MWAH *kisses biceps*", 0),
-      a("I am really good at working in teams and also maintaining a focus in my work. I am very careful and meticulous in my work as I take great pride in my results.", 3),
-      a("My main strength is my ability to get everything I want. Meaning this job is in my grasp.", 1),
+      a("I am really good at working in teams and also maintaining a focus in my work. I am very careful and meticulous in my work as I take great pride in my results.", 2),
+      a("I would say it is my organizational and problem solving skills.", 3),
     ],
   },
   {
-    question: "What are your weaknesses?",
+    question: "And what about your weaknesses?",
     phone: PHONE.weaknesses,
     choices: [
       a("My weakness is that I have no weakness and that intimidates people", 2),
       a("I am too much of a perfectionist and it can translate in ways where the project might take a little longer but it will be exactly as asked. I can easily adapt everything but in my eyes there is no reason any client should receive a subpar product", 3),
-      a("Those piercing eyes *smirks suggestively *", 0),
-      a("Fear of unemployment. This fear has crippled me to the point of almost struggling to be here today. So please please help me get over this one weakness so I can only be a person with strengths", 2),
+      a("Those piercing eyes", 0),
+      a("Fear of unemployment. This fear has crippled me to the point of almost struggling to be here today. So please help me get over this one weakness so I can only be a person with strengths", 2),
     ],
   },
   {
@@ -111,7 +111,7 @@ const QUESTIONS = [
     phone: PHONE.nas,
     choices: [
       a("The topic is rather diverse. I wouldn’t be able to explain the scope of the subject in such a short amount of time, but I will try my best.  Hardware-aware neural architecture search (HW-NAS) allows the integration of Convolutional Neural Networks (CNNs) in microcontrollers devices by automatically designing neural architectures that can fit prearranged hardware constraints. However, state-of-the-art HW-NAS target high-performance microcontrollers, whose power consumption does not meet sensing nodes requirements. This work presents a HW-NAS generating tiny CNNs that can run on ultra-low-power microcontrollers, featuring a lightweight search procedure enabling its execution even on embedded devices. Empirical results on three well-known benchmarks for tiny computer vision proved that the proposed HW-NAS was able to generate tiny CNNs while preserving state-of-the-art classification accuracy.", 3),
-      a("Holy yappathon. Try saying that 10 times fast.", 1),    // judged
+      a("Holy- Try saying that 10 times fast.", 1),    // judged
       a("The what now?", 2),                                    // judged
       a("I would explain it to you but you wouldn’t understand it. HR doesn’t really focus on these aspects and it would just be a loss of two minutes. I could make anything up and you wouldn’t know.", 0),
     ],

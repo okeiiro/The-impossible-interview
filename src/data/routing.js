@@ -18,6 +18,6 @@ export const MAX_POINTS = POINTS_PER_QUESTION * QUESTION_COUNT; // 22 (min is -2
 //   anything in between               -> neutral "someone else was better" ending
 export const endingByPoints = (stats) => {
   if (stats.points >= MAX_POINTS) return "ending_job";
-  if (stats.points < MAX_POINTS / 2) return "ending_worst";
+  if (stats.points < -8) return "ending_worst";
   return "ending_neutral";
 };

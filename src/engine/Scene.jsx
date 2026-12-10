@@ -117,11 +117,19 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
         {/* ENDING: a title + text card, or (email: true) just the background image */}
         {scene.type === "end" && (
           scene.email ? (
-            <div className="email-back">
+            <>
+              {scene.title && (
+                <div className="end-tag">
+                  <span>{t(scene.title)}</span>
+                  {scene.verdict && <b className={scene.verdict}>{scene.verdict.toUpperCase()} ENDING</b>}
+                </div>
+              )}
+              <div className="email-back">
               {scene.buttons.map((b, i) => (
                 <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
               ))}
             </div>
+            </>
           ) : (
             <div className="end-wrap">
               <div className="end-card">
