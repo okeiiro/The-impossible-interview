@@ -22,7 +22,7 @@ const buildingScenes = {
     background: "lock",
     phone: PHONE.code,
     question:
-      "You've made it to the building. What awaits you must be so so exciting. A big building like this is a dream come true for most. Let’s enter the code to go in.",
+      "You've made it to the building. A big building like this is a dream come true for most. Let’s enter the code to go in.",
     placeholder: "Enter the code...",
     answers: [{ match: "3350", next: "q1" }],                 // Correct Code -> interview
     fallback: { next: "ending_deception" },                   // Wrong Code
@@ -37,7 +37,7 @@ const QUESTIONS = [
     question: (stats) => `Hello, ${stats.playerName}. Welcome.`,
     phone: PHONE.greet,
     choices: [
-      a("Hello Mrs.Sanzamee *reach out to shake her hand*", 3),
+      a("Hello Mrs.Sanzame *reach out to shake her hand*", 3),
       a("Good morning... You look different from what I imagined", 2),
       a("...", 0),
       a("Let’s cut the chase. I’m here to sign the contract", 2),
@@ -48,9 +48,9 @@ const QUESTIONS = [
     phone: PHONE.about,
     choices: [
       // secret branch: Ending 3
-      a("I was born in a baby hospital down the road from my house. My father is named Phil Baites-", 0, { next: "ending_daddy" }),
+      a("I was born in a baby hospital down the road from my house. My father, Phil Baites-", 0, { next: "ending_daddy" }),
       a("Uhh…. I am a freshly graduated computer science student looking for a job. I have done 4 different internships and I am highly motivated to work at Tropicalforest inc.", 0),
-      a("I am a hard working individual who believes in meritocracy, who's not afraid of challenge and wants to start working hard as soon as possible.", 3),
+      a("I am a hard working individual who believes in meritocracy and the potential of the free market economy.", 3),
       a("I am me. philosophically physically me.", 0),
     ],
   },
@@ -58,9 +58,9 @@ const QUESTIONS = [
     question: "Okay.. Why do you want to work here?",
     phone: PHONE.why,
     choices: [
-      a("To contribute for the infinite growth of the company and work in a family environnement ", 3),
+      a("To contribute for the infinite growth of the company and work in a family environnement. ", 3),
       a("I would love to expand my horizons in a new office. I am straight out of masters and would love a job at your wonderful company.", 2),
-      a("I just really need a job! I am fit for the job and didn’t want to do a doctorate and prolong unemployment.", 0),
+      a("I just really need a job! I am a perfect fit for this position and didn’t want to do another to prolong unemployment.", 0),
       // secret branch: Ending 2
       a("I don’t", 0, { next: "ending_free" }),
     ],
@@ -72,7 +72,7 @@ const QUESTIONS = [
       a("Working here I hope *winks*", 0),
       a("Climbing the corporate ladder and getting those promotions!", 2),
       a("I see myself married with 3 kids and a nice background. Maybe longer hair I’ve been meaning to grow it out but I always end up impulse cutting it. I also hope to have money to buy a house and you know normal stuff.", 0),
-      a("I hope to be growing in my role and come out the top with profound knowledge", 3),
+      a("I hope to be growing in my role and keep providing the best service for our CEO and shareholders.", 3),
     ],
   },
   {
@@ -100,7 +100,7 @@ const QUESTIONS = [
     phone: PHONE.gap,
     choices: [
       a("Summer break? I worked part time at a cafe… Nothing related to the field so I didn’t mention it", 2),
-      a("Rest is important. I value taking time for my personal growth and prioritise familial bonds as a way for recharging. I am able to grow emotionally through the people around me and be a better computer scientist.", 3),
+      a("Rest is important. I value taking time for my personal growth and prioritise familial bonds as a way for recharging. I am able to grow emotionally through the people around me and be a better engineer.", 3),
       a("I don’t know *shrugs*", 1),                           // judged
       a("Oh, I worked at the GAP for a few months.", 0),       // judged
     ],
