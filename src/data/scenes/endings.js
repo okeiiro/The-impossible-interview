@@ -43,6 +43,13 @@ export const endingScenes = {
     text: "Deception is only valued in senior positions at our company. Unfortunately this is an entry level position that requires 5 years of extensive experience.",
     buttons: back,
   },
+  ending_lost: {
+    type: "end",
+    background: "street",
+    title: "Ending 9: Lost",
+    text: "You lost your way and missed the interview. You obviously don't get the job because you somehow got lost in your own city... I don't know how that is even possible, All things considered. Though reading is not an easy skill to master. Either way, you will make it home... Hopefully. ",
+    buttons: back,
+  },
 
   // ---------- 6-8: email endings, chosen by points ----------
   // Ending 6: you were perfect... but so was someone else

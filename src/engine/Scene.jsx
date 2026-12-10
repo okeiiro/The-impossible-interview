@@ -60,7 +60,7 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
             {scene.cornerText && <div className="corner-text">{scene.cornerText}</div>}   {/* <- add this */}
             {scene.text && <QuestionBox small={scene.small} bottom={scene.textAtBottom}>{t(scene.text)}</QuestionBox>}
             {/* `choices` = a normal answer box (same as the interview). `buttons` = round menu buttons. */}
-            {scene.choices && <Choices choices={scene.choices} onPick={pick} />}
+            {scene.choices && <Choices choices={scene.choices} onPick={pick} soft={scene.softHover} />}
             {scene.buttons && (
               <div className={`menu-buttons${scene.low ? " low" : ""}${scene.textAtBottom ? " lowest" : ""}${scene.center ? " center" : ""}`}>
                 {scene.buttons.map((b, i) => (
@@ -71,7 +71,8 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
           </>
         )}
 
-        {scene.type === "map" && <QuestionBox small>{t(scene.prompt)}</QuestionBox>}
+        {/* map scenes: the text bar only exists when there is a prompt */}
+        {scene.type === "map" && !!t(scene.prompt) && <QuestionBox small>{t(scene.prompt)}</QuestionBox>}
 
         {scene.type === "quiz" && (
           <>
@@ -104,6 +105,8 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
             <DocPanel text={t(scene.text)} />
             <TextAnswer
               placeholder={scene.placeholder || "Your name..."}
+              buttonText="Apply"
+              soft
               onSubmit={(typed) =>
                 pick({ next: scene.next, set: { playerName: typed.trim() } })
               }

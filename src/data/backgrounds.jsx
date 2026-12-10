@@ -7,6 +7,7 @@ import endingBad from "../assets/backgrounds/ending-bad.svg";
 import endingMid from "../assets/backgrounds/ending-mid.svg";
 import roomPng from "../assets/backgrounds/_background1.png";
 import lockPng from "../assets/backgrounds/_background3.png";
+import streetPng from "../assets/backgrounds/_background4.png";
 
 const flat = (color) => () => (
   <div style={{ width: "100%", height: "100%", background: color }} />
@@ -26,6 +27,7 @@ export const BACKGROUNDS = {
   menu:   image(menuPng),
   room:   image(roomPng),
   lock:   image(lockPng),
+  street: image(streetPng),
   invitation:   image(invitationSvg),
   map:    image(mapPng),
   cafe:   flat("#433"),

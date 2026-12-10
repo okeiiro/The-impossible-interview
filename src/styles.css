@@ -56,6 +56,9 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .choice.long   { font-size: min(.98cqw, 15px); line-height: 1.4; }
 .choice::placeholder { color: rgba(255,255,255,.75); }
 .choice:hover { background: rgba(255,255,255,.35); color:rgba(0, 0, 0, 1) }
+/* soft hover (name field + Apply button, invitation page): light transparent grey, never white */
+.choice.soft:hover { background: rgba(170,170,170,.35); color: #111; }
+.choice.soft:hover::placeholder { color: rgba(0,0,0,.55); }
 
 
 /* small black text in the bottom right corner */
@@ -81,10 +84,19 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   width: min(7cqw, 110px); aspect-ratio: 1; fill: #004FCB;
   stroke: #8397b6; stroke-width: 1; stroke-linejoin: round;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,.55));
+  --flip: 1; --grow: 1;
+  transform: scaleX(var(--flip)) scale(var(--grow));
   transition: transform .15s ease;
 }
-.hotspot.has-arrow:hover .arrow { transform: scale(1.15); }
-.hotspot.has-arrow:hover .arrow[style] { transform: scaleX(-1) scale(1.15); }
+.hotspot.has-arrow:hover .arrow { --grow: 1.15; }
+
+/* name permanently written under an arrow (hotspot `showLabel: true`) */
+.arrow-label {
+  position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%);
+  white-space: nowrap; pointer-events: none;
+  padding: .3cqw .9cqw; border-radius: 999px;
+  background: rgba(0,0,0,.72); color: #fff; font-size: min(1.3cqw, 19px);
+}
 
 .menu-title { position: absolute; top: 25%; width: 100%; text-align: center;
               font-size: min(5.6cqw, 72px); font-family: nunito; color: #004FCB;}
@@ -225,15 +237,15 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .meter-track { position: relative; flex: 1; width: 34%; background: #fff2; border-radius: 999px; }
 .meter-zero { position: absolute; left: -45%; right: -45%; top: 50%; height: 2px; background: #fffc; }
 .meter-fill { position: absolute; left: 0; right: 0; transition: height .7s ease; }
-.meter-fill.up   { background: #3dd9dc; border-radius: 999px 999px 0 0; box-shadow: 0 0 8px #3ddcd4aa; }
-.meter-fill.down { background: #ff7552; border-radius: 0 0 999px 999px; box-shadow: 0 0 8px #ff8052aa; }
+.meter-fill.up   { background: #ff7eb6; border-radius: 999px 999px 0 0; box-shadow: 0 0 8px #ff7eb6aa; }   /* positive = pink */
+.meter-fill.down { background: #9aa0a6; border-radius: 0 0 999px 999px; box-shadow: 0 0 8px #9aa0a6aa; }   /* negative = grey */
 .meter-badge {
   position: absolute; left: 150%; transform: translateY(-50%); white-space: nowrap;
   padding: .15em .5em; border-radius: 6px; font-weight: 800; font-size: min(1.1cqw, 16px);
   animation: badgeIn .3s ease, badgeOut .4s ease 1.8s forwards;
 }
-.meter-badge.up   { background: #1b7f7c; }
-.meter-badge.down { background: #b35c1e; }
+.meter-badge.up   { background: #c2306f; }
+.meter-badge.down { background: #5f6368; }
 @keyframes badgeIn  { from { opacity: 0; transform: translate(-30%, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
 @keyframes badgeOut { to { opacity: 0; } }
 

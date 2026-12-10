@@ -22,7 +22,8 @@ export const menuScenes = {
   menu2: {
     type: "name",
     background: "menu",
-    text: `JOB OFFER: RAINFOREST CLOUD BRANCH
+    text: `JOB OFFER: BUSINESS OPERATIONS ASSOCIATE AND COORDINATION ANALYST
+RAINFOREST CLOUD BRANCH
 
 A company that started from a small little business in southern San Francisco. It is a for profit cloud service that intends to have more sustainable and ethical  data centers.  Our values are reflected in our company name where we work to help relocate our cloud infrastructures to the rainforest biomes where the sound can’t be heard by local communities and where water and resources are plentiful. This department is in a beautiful environment surrounded by nature and for nature. It allows for many never seen before species to be seen in local controlled areas. 
 JOB DESCRIPTION
@@ -66,8 +67,9 @@ PREFERRED QUALIFICATIONS
   menu4: {
     type: "menu",
     background: "invitation",
+    softHover: true,                    // hover = light transparent grey instead of white
     choices: [
-      { text: "I should probably send the confirmation e-mail and head out", next: "menu5" },
+      { text: "I should probably head out right now.", next: "menu5" },
     ],
   },
 
@@ -87,10 +89,23 @@ PREFERRED QUALIFICATIONS
     background: "map",
     phone: PHONE.outside,
     prompt:
-      "One way leads to financial freedom and a wonderful desk job with almost human benefits and the other leads to certain jobless doom. Another type of freedom I suppose.\n\nThere's nothing LEFT but you to go RIGHT to your future employment",
+      "One way leads to financial freedom and a wonderful desk job with almost human benefits and the other leads to certain jobless doom. Another type of freedom I suppose.\n\nThere's nothing LEFT but for you to go RIGHT to your future employment",
     hotspots: [
       { label: "Left",  arrow: "left",  x: 14, y: 58, w: 24, h: 34, next: "ending_free" },
-      { label: "Right", arrow: "right", x: 62, y: 58, w: 24, h: 34, next: "building" },
+      { label: "Right", arrow: "right", x: 62, y: 58, w: 24, h: 34, next: "street" },
+    ],
+  },
+
+  // ---------- STREET (background 4): two companies, only one is the right one ----------
+  // `showLabel: true` = the name is always written under the arrow (other arrows stay blank).
+  // No `prompt`, so there is no text bar (and no `phone`, so Chris says his default line).
+  street: {
+    type: "map",
+    background: "street",
+    prompt: "",
+    hotspots: [
+      { label: "Rainforest inc.", arrow: "left",  showLabel: true,  x: 14, y: 58, w: 24, h: 34, next: "building" },
+      { label: "LockedAI inc.",  arrow: "right", showLabel: true, x: 62, y: 58, w: 24, h: 34, next: "ending_lost" },
     ],
   },
 };
