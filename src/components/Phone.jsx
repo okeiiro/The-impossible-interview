@@ -43,8 +43,7 @@ export default function Phone({ phone, onClose, onGo }) {
         <div className="phone-header">
           <div className="phone-avatar">C</div>
           <div>
-            <div className="phone-name">CHRIS</div>
-            <div className="phone-status">● online</div>
+            <div className="phone-name">Chris</div>
           </div>
         </div>
 
