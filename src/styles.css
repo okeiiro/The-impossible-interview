@@ -1,7 +1,13 @@
 /* ============================================================
    STYLES  (intentionally minimal: replace freely)
+   Sections: base + stage, layers, text boxes, answers, map arrows,
+   menus, scene transition, job offer, home / chatbot buttons,
+   phone popup, endings, points meter, loading bar.
    ============================================================ */
+
+/* Make padding and borders count inside an element's width / height */
 * { box-sizing: border-box; }
+/* The page fills the window; the dark background shows around the 16:9 stage */
 html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background: #111; }
 
 /* RESPONSIVE TEXT: every size below uses cqw (% of the stage width), with no pixel minimum,
@@ -10,9 +16,9 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
    Everything inside is positioned with % so it stays responsive. */
 .stage {
   position: relative; overflow: hidden;
-  width: min(100vw, 100vh * 16 / 9);
+  width: min(100vw, 100vh * 16 / 9);          /* as wide as possible without becoming taller than the window */
   aspect-ratio: 16 / 9;
-  margin: 0 auto; top: 50%; transform: translateY(-50%);
+  margin: 0 auto; top: 50%; transform: translateY(-50%);   /* centred in the window */
   background: #222; color: #fff;
   container-type: inline-size;   /* lets text use cqw = % of the stage width */
 }
@@ -20,30 +26,33 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 /* LAYERS: each is a full-size absolute box stacked by z-index.
    Add more layers (weather, particles, vignette...) the same way. */
 .layer { position: absolute; inset: 0; }
-.layer-background { z-index: 0; }
-.layer-characters { z-index: 1; pointer-events: none; }
-.layer-hotspots   { z-index: 2; }
+.layer-background { z-index: 0; }                              /* the picture */
+.layer-characters { z-index: 1; pointer-events: none; }        /* sprites */
+.layer-hotspots   { z-index: 2; }                              /* clickable arrows */
 .layer-ui         { z-index: 3; pointer-events: none; }   /* children re-enable pointer events */
-.layer-overlay    { z-index: 4; pointer-events: none; }
-.layer-controls   { z-index: 5; pointer-events: none; }
+.layer-overlay    { z-index: 4; pointer-events: none; }        /* spare layer for effects */
+.layer-controls   { z-index: 5; pointer-events: none; }        /* home, chatbot, meter */
 
+/* ---------- QUESTION BOX ---------- */
 /* Question box: sits on top of the background as its own element */
 .question {
   position: absolute; left: 5%; right: 5%; top: 8%;
   padding: 1.3% 2.2%; background: rgba(0,0,0,.55);
   border: 1px solid #fff5; border-radius: 8px;
   font-size: min(1.75cqw, 26px); line-height: 1.35;
-  white-space: pre-line; pointer-events: auto;
+  white-space: pre-line; pointer-events: auto;    /* pre-line: "\n" in the text makes a new line */
 }
-.question.bottom { top: 76%; }
-.question.medium { font-size: min(1.35cqw, 20px); }
-.question.small { font-size: min(1.1cqw, 16px); }
+.question.bottom { top: 76%; }                              /* placed under the picture */
+.question.medium { font-size: min(1.35cqw, 20px); }         /* long questions */
+.question.small { font-size: min(1.35cqw, 20px); }          /* narration: same size as medium, so nothing is hard to read */
 
+/* ---------- ANSWERS ---------- */
 /* Answer buttons container */
 .choices {
   position: absolute; left: 10%; right: 10%; bottom: 6%;
   display: flex; flex-direction: column; gap: 2%;
 }
+/* One answer button (also used by the name input and the Apply button) */
 .choice {
   pointer-events: auto; cursor: pointer; text-align: left;
   padding: .7% 1.6%; margin-bottom: .7%;
@@ -53,9 +62,9 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 }
 /* longer answers: smaller, wrapped on several lines (still readable) */
 .choice.medium { font-size: min(1.15cqw, 17px); line-height: 1.35; }
-.choice.long   { font-size: min(.98cqw, 15px); line-height: 1.4; }
-.choice::placeholder { color: rgba(255,255,255,.75); }
-.choice:hover { background: rgba(255,255,255,.35); color:rgba(0, 0, 0, 1) }
+.choice.long   { font-size: min(1.15cqw, 17px); line-height: 1.35; }   /* same size as medium */
+.choice::placeholder { color: rgba(255,255,255,.75); }   /* grey hint inside an empty input */
+.choice:hover { background: rgba(255,255,255,.35); color:rgba(0, 0, 0, 1) }   /* mouse over: light background, black text */
 /* soft hover (name field + Apply button, invitation page): light transparent grey, never white */
 .choice.soft:hover { background: rgba(170,170,170,.35); color: #111; }
 .choice.soft:hover::placeholder { color: rgba(0,0,0,.55); }
@@ -68,6 +77,8 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   font-size: min(1.2cqw, 17px);
   pointer-events: none;
 }
+
+/* ---------- MAP HOTSPOTS ---------- */
 /* Clickable zone for map scenes (position given in % by the scene data) */
 .hotspot {
   position: absolute; cursor: pointer;
@@ -84,11 +95,11 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   width: min(7cqw, 110px); aspect-ratio: 1; fill: #004FCB;
   stroke: #8397b6; stroke-width: 1; stroke-linejoin: round;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,.55));
-  --flip: 1; --grow: 1;
+  --flip: 1; --grow: 1;                                  /* --flip: -1 mirrors the arrow, --grow: size on hover */
   transform: scaleX(var(--flip)) scale(var(--grow));
   transition: transform .15s ease;
 }
-.hotspot.has-arrow:hover .arrow { --grow: 1.15; }
+.hotspot.has-arrow:hover .arrow { --grow: 1.15; }        /* every arrow grows a little on hover */
 
 /* name permanently written under an arrow (hotspot `showLabel: true`) */
 .arrow-label {
@@ -98,21 +109,24 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   background: rgba(0,0,0,.72); color: #fff; font-size: min(1.3cqw, 19px);
 }
 
+/* ---------- MENUS ---------- */
+/* Big blue game title */
 .menu-title { position: absolute; top: 25%; width: 100%; text-align: center;
               font-size: min(5.6cqw, 72px); font-family: nunito; color: #004FCB;}
-.menu-title.center { top: 34%; }
-.menu-buttons.center { top: 60%; }
+.menu-title.center { top: 34%; }                     /* title in the middle of the screen */
+.menu-buttons.center { top: 60%; }                   /* buttons (or loading bar) in the middle of the screen */
+/* Container of the round menu buttons (Start, Back to menu...) */
 .menu-buttons { position: relative; top: 55%; width: 100%; text-align: center; pointer-events: auto; color: rgba(49, 92, 233, 0.333); }
 
-.menu-buttons.low { top: 82%; }
+.menu-buttons.low { top: 82%; }                      /* lower on the screen */
 .menu-buttons.low.lowest { top: 90%; }
+/* The round blue menu buttons */
 .menu-buttons .choice {
   font-size: min(1.5cqw, 22px); padding: .8% 2.4%;
   background: #004FCB;                /* button fill */
   color: #ffffff;                        /* button text */
-  border: 0px solid #ffffff;   
-    border-radius: 15px;
-       /* outline */
+  border: 0px solid #ffffff;             /* outline (none) */
+  border-radius: 15px;                   /* rounded corners */
 }
 .menu-buttons .choice:hover {
   background: #003A9B;                /* color when the mouse is over it */
@@ -134,24 +148,27 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 /* ---------- NAME SCENE: scrollable white document ---------- */
 .doc-panel {
   position: absolute; left: 12%; right: 12%; top: 8%; bottom: 20%;
-  overflow-y: auto; pointer-events: auto;
+  overflow-y: auto; pointer-events: auto;                       /* scrolls when the text is long */
   background: #fff; color: #000; border-radius: 8px; border: 1px solid #0003;
   padding: 2% 3%; font-size: min(1.2cqw, 17px); line-height: 1.45;
 }
-.doc-heading { font-weight: 800; margin-top: .9em; }
-.doc-line { white-space: pre-wrap; }
+.doc-heading { font-weight: 800; margin-top: .9em; }            /* lines written in CAPITALS */
+.doc-line { white-space: pre-wrap; }                            /* keep the spaces of the text */
 
 /* ---------- HOME + CHATBOT BUTTONS ---------- */
+/* shared look of the two round buttons */
 .home-btn, .chat-btn {
   position: absolute; pointer-events: auto; cursor: pointer; color: #fff;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid #fff9; box-shadow: 0 2px 8px rgba(0,0,0,.35);
 }
+/* home: top left */
 .home-btn {
   left: 1.2%; top: 2%; width: min(3.4cqw, 48px); aspect-ratio: 1;
   border-radius: 50%; background: rgba(0,0,0,.6);
 }
 .home-btn:hover { background: #003A9B; }
+/* chatbot: bottom right, with its label under the circle */
 .chat-btn {
   right: 1.5%; bottom: 2.5%; width: min(5.2cqw, 72px); aspect-ratio: 1;
   border-radius: 50%; background: #D97757; flex-direction: column; gap: 0;
@@ -159,14 +176,16 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .chat-btn:hover { background: #bc6a4f; }
 .chat-btn span {
   position: absolute; top: 105%; white-space: nowrap; color: #fff;
-  font-size: min(.8cqw, 12px); text-shadow: 0 1px 3px #000;
+  font-size: min(1cqw, 14px); text-shadow: 0 1px 3px #000;
 }
 
 /* ---------- CHRIS'S PHONE POPUP ---------- */
+/* dark layer over the whole screen: clicking it closes the phone */
 .phone-backdrop {
   position: absolute; inset: 0; z-index: 6; cursor: pointer;
   background: rgba(0,0,0,.5); animation: fadeIn .2s ease;
 }
+/* the phone itself: a tall rounded rectangle */
 .phone {
   position: absolute; right: 9%; top: 6%; bottom: 6%; width: 23cqw;
   background: #f4f6fb; color: #111; border: .5cqw solid #0b0e14; border-radius: 2.4cqw;
@@ -174,7 +193,8 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   display: flex; flex-direction: column; animation: phoneUp .25s ease;
 }
 @keyframes phoneUp { from { transform: translateY(6%); opacity: 0; } to { transform: none; opacity: 1; } }
-.phone-notch { align-self: center; width: 28%; height: 2.2%;  background: #0b0e14; border-radius: 0 0 10px 10px; flex: none; }
+.phone-notch { align-self: center; width: 28%; height: 2.2%;  background: #0b0e14; border-radius: 0 0 10px 10px; flex: none; }   /* the camera notch */
+/* top bar with the avatar and the name */
 .phone-header {
   flex: none; display: flex; align-items: center; gap: 3%;
   padding: 4% 5% 3%; background: #D97757; color: #fff;
@@ -184,20 +204,23 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
   display: grid; place-items: center; font-weight: 800; font-size: 1.4cqw;
 }
 .phone-name { font-weight: 800; letter-spacing: .12em; font-size: min(1.3cqw, 18px);font-family: source-serif-4; }
+/* the conversation area (scrolls when it is full) */
 .phone-body {
   flex: 1; overflow-y: auto; padding: 4%; display: flex; flex-direction: column; gap: 1.6%;
 }
+/* one message bubble */
 .bubble {
   align-self: flex-start; max-width: 92%; padding: 3% 4%;
   background: #fff; border: 1px solid #d5dbea; border-radius: 4px 14px 14px 14px;
   font-size: min(1.05cqw, 15px); line-height: 1.4; white-space: pre-line;
   animation: bubbleIn .25s ease;
 }
-.bubble.small { font-size: min(.82cqw, 12px); line-height: 1.35; }
-.bubble.system { background: #e9ebf0; color: #7a2323; font-family: monospace; border-style: dashed; }
+.bubble.small { font-size: min(1.05cqw, 15px); line-height: 1.4; }   /* long dictionary texts: same size as normal bubbles */
+.bubble.system { background: #e9ebf0; color: #7a2323; font-family: monospace; border-style: dashed; }   /* grey error lines */
 @keyframes bubbleIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* bottom of the phone: hint text or buttons */
 .phone-footer { flex: none; padding: 3% 5% 4%; border-top: 1px solid #d5dbea; background: #fff; text-align: center; }
-.phone-hint { font-size: min(.8cqw, 12px); color: #7b8396; }
+.phone-hint { font-size: min(1cqw, 14px); color: #7b8396; }
 .phone-buttons { display: flex; gap: 4%; justify-content: center; }
 .phone-buttons button {
   cursor: pointer; flex: 1; padding: 3%; border: 0; border-radius: 999px;
@@ -206,10 +229,12 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .phone-buttons button:hover { background: #bc6a4f }
 
 /* ---------- ENDINGS ---------- */
+/* centres the card and the button */
 .end-wrap {
   position: absolute; inset: 0; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 4%; text-align: center;
 }
+/* dark card holding the ending title + text */
 .end-card {
   pointer-events: auto; max-width: 64%; padding: 2.4% 3.4%;
   background: rgba(0,0,0,.62); border: 1px solid #fff5; border-radius: 10px;
@@ -217,7 +242,8 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .end-title { font-family: Nunito, sans-serif; font-weight: 800; font-size: min(2.6cqw, 38px); margin-bottom: 1.6%; }
 .end-text { font-size: min(1.4cqw, 20px); line-height: 1.45; white-space: pre-line; }
 .end-buttons, .email-back { pointer-events: auto; }
-.email-back { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; }
+.email-back { position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; }   /* button over the email image */
+/* "Back to menu" button */
 .end-buttons .choice, .email-back .choice {
   background: #004FCB; border: 0; border-radius: 15px; margin: 0;
   font-size: min(1.5cqw, 22px); padding: .8cqw 2.4cqw; text-align: center;
@@ -226,19 +252,21 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 
 
 /* ---------- POINTS METER (left, vertical) ---------- */
+/* the rounded dark pill holding the meter */
 .meter {
   position: absolute; left: 1.4%; top: 24%; bottom: 24%; width: min(2cqw, 48px);
   display: flex; flex-direction: column; align-items: center; gap: 1.5%;
   padding: 1.2% 0; background: rgba(0,0,0,.6); border: 1px solid #fff6; border-radius: 999px;
   pointer-events: none; color: #fff;
 }
-.meter-value { font-weight: 800; font-size: min(1.15cqw, 17px); }
-.meter-label { font-size: min(.7cqw, 11px); letter-spacing: .1em; opacity: .8; }
-.meter-track { position: relative; flex: 1; width: 34%; background: #fff2; border-radius: 999px; }
-.meter-zero { position: absolute; left: -45%; right: -45%; top: 50%; height: 2px; background: #fffc; }
-.meter-fill { position: absolute; left: 0; right: 0; transition: height .7s ease; }
+.meter-value { font-weight: 800; font-size: min(1.15cqw, 17px); }          /* the number on top */
+.meter-label { font-size: min(.85cqw, 12px); letter-spacing: .1em; opacity: .8; }   /* "PTS" at the bottom */
+.meter-track { position: relative; flex: 1; width: 34%; background: #fff2; border-radius: 999px; }   /* the groove */
+.meter-zero { position: absolute; left: -45%; right: -45%; top: 50%; height: 2px; background: #fffc; }   /* the 0 line */
+.meter-fill { position: absolute; left: 0; right: 0; transition: height .7s ease; }   /* the bar slides smoothly */
 .meter-fill.up   { background: #ff7eb6; border-radius: 999px 999px 0 0; box-shadow: 0 0 8px #ff7eb6aa; }   /* positive = pink */
 .meter-fill.down { background: #9aa0a6; border-radius: 0 0 999px 999px; box-shadow: 0 0 8px #9aa0a6aa; }   /* negative = grey */
+/* the +N / -N badge that appears next to the bar for a moment */
 .meter-badge {
   position: absolute; left: 150%; transform: translateY(-50%); white-space: nowrap;
   padding: .15em .5em; border-radius: 6px; font-weight: 800; font-size: min(1.1cqw, 16px);
@@ -261,3 +289,17 @@ html, body, #root { margin: 0; height: 100%; font-family: sans-serif; background
 .end-tag .good    { background: #1b7f7c; }
 .end-tag .neutral { background: #6b7280; }
 .end-tag .bad     { background: #b35c1e; }
+
+
+/* ---------- LOADING BAR (first menu, before the Start button) ---------- */
+/* the empty rounded track */
+.loading-bar {
+  width: 26cqw; height: 1.5cqw; margin: 0 auto;
+  border-radius: 999px; overflow: hidden;
+  background: rgba(0, 79, 203, .25); border: .2cqw solid #004FCB;
+}
+/* the blue part that grows from left to right (its width is set from the loading progress) */
+.loading-bar-fill {
+  height: 100%; background: #004FCB; border-radius: 999px;
+  transition: width .25s ease;
+}

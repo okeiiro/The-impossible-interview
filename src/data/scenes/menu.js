@@ -1,18 +1,23 @@
-import { matches } from "../../engine/matches";
-import { PHONE } from "../phone";
+// MENU SCENES: the start menu, the job offer, the bedroom, the map and the street.
+// (the building door and the interview itself are in office.js)
+import { matches } from "../../engine/matches";   // typed-answer rules (used for the secret name)
+import { PHONE } from "../phone";                   // Chris the chatbot's lines
 
 // Names that unlock the secret ending right after being typed.
 // Accepts the same rules as `matches`: "text", ["a", "b"], /regex/, or a function.
 const SECRET_NAMES = [/baites/];   // script: the name "Baites" leads to Ending 3
 
 export const menuScenes = {
-  // ---------- MAIN MENU ----------
+  // ---------- MAIN MENU (first page) ----------
+  // `loader: true`: a blue loading bar fills up while every image, the music and the
+  // fonts are preloaded (see engine/preload.js), then it turns into the Start button.
   menu: {
     type: "menu",
     background: "menu",
     title: "The Impossible Interview*",
     center: true,                       // title + Start in the middle of the screen
     cornerText: "*All the questions are inspired by real life interviews",
+    loader: true,                       // loading bar first, then the Start button
     buttons: [{ text: "Start", next: "menu2" }],
   },
 
@@ -55,6 +60,7 @@ PREFERRED QUALIFICATIONS
     next: (stats) => (matches(SECRET_NAMES, stats.playerName) ? "ending_daddy" : "menu3"),
   },
 
+  // ---------- BEDROOM INTRO: narration + the "Check e-mail" answer ----------
   menu3: {
     type: "menu",
     background: "room",
@@ -64,6 +70,8 @@ PREFERRED QUALIFICATIONS
     ],
   },
 
+  // ---------- INVITATION E-MAIL (a picture; the door code is written in it) ----------
+  // softHover: the answer turns light transparent grey on hover instead of white.
   menu4: {
     type: "menu",
     background: "invitation",
@@ -73,17 +81,19 @@ PREFERRED QUALIFICATIONS
     ],
   },
 
-    menu5: {
+  // ---------- BEDROOM: no text bar (empty prompt), only an arrow to go outside ----------
+  menu5: {
     type: "map",
     background: "room",
-    prompt:"",
-    phone: PHONE.outside,
-      hotspots: [
-      { label: "Outside",  arrow: "left",  x: 1, y: 58, w: 24, h: 34, next: "map1" },
+    prompt: "",                         // empty = the text bar is not drawn
+    phone: PHONE.outside,               // what Chris says if you ask him here
+    hotspots: [
+      { label: "Outside", arrow: "left", x: 1, y: 58, w: 24, h: 34, next: "map1" },
     ],
   },
 
   // ---------- CLICKABLE MAP SCENE (no answer options, click a spot to move on) ----------
+  // Left = Ending 2 (Free?), Right = the street. x / y / w / h are % of the screen.
   map1: {
     type: "map",
     background: "map",
@@ -97,6 +107,7 @@ PREFERRED QUALIFICATIONS
   },
 
   // ---------- STREET (background 4): two companies, only one is the right one ----------
+  // Left arrow = the right company (leads to the door code), right arrow = Ending 6 (Lost).
   // `showLabel: true` = the name is always written under the arrow (other arrows stay blank).
   // No `prompt`, so there is no text bar (and no `phone`, so Chris says his default line).
   street: {

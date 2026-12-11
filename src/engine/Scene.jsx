@@ -1,15 +1,16 @@
 import { useState } from "react";
-import Choices from "../components/Choices";
-import QuestionBox from "../components/QuestionBox";
-import Hotspots from "../components/Hotspots";
-import TextAnswer from "../components/TextAnswer";
-import DocPanel from "../components/DocPanel";
-import Phone from "../components/Phone";
-import Meter from "../components/Meter";
-import { matches } from "./matches";
-import { BACKGROUNDS } from "../data/backgrounds";
-import { CHARACTERS } from "../data/characters";
-import { PHONE } from "../data/phone";
+import Choices from "../components/Choices";         // answer buttons
+import QuestionBox from "../components/QuestionBox"; // question / narration box
+import Hotspots from "../components/Hotspots";       // clickable arrows on map scenes
+import TextAnswer from "../components/TextAnswer";   // typed answers
+import DocPanel from "../components/DocPanel";       // scrollable job offer
+import Phone from "../components/Phone";             // Chris's phone popup
+import Meter from "../components/Meter";             // points meter
+import LoadingBar from "../components/LoadingBar";   // loading bar of the first menu
+import { matches } from "./matches";                 // typed answer rules
+import { BACKGROUNDS } from "../data/backgrounds";   // background name -> image component
+import { CHARACTERS } from "../data/characters";     // character id -> sprite component
+import { PHONE } from "../data/phone";               // Chris's lines
 
 // Scene types that get the chatbot button (not the menus, not the endings)
 const CHATBOT_TYPES = ["map", "quiz", "text"];
@@ -17,10 +18,17 @@ const CHATBOT_TYPES = ["map", "quiz", "text"];
 /* SCENE RENDERER
    Builds each scene out of stacked layers: background -> characters ->
    hotspots -> UI -> controls (home / chatbot buttons) -> chatbot popup.
-   To add a new scene type, add a block below. */
-export default function Scene({ scene, stats, goTo, showHome, delta }) {
+   To add a new scene type, add a block in the UI layer below.
+     scene   : the scene data (see data/scenes/)
+     stats   : the player's stats (points, name...)
+     goTo    : changes scene (defined in Game.jsx)
+     showHome: show the home button (hidden on the first page)
+     delta   : points gained / lost by the last answer (for the meter)
+     loading : { ready, progress } of the asset preloading (first menu only) */
+export default function Scene({ scene, stats, goTo, showHome, delta, loading = { ready: true, progress: 1 } }) {
+  // the background component of this scene (or nothing if the name is unknown)
   const Background = BACKGROUNDS[scene.background] || (() => null);
-  const [phoneOpen, setPhoneOpen] = useState(false);
+  const [phoneOpen, setPhoneOpen] = useState(false);   // is Chris's phone open?
 
   // Lets any text field in the scene data be a string OR a function of the stats
   // e.g. question: (stats) => `Nice to meet you, ${stats.playerName}.`
@@ -53,27 +61,35 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
         {/* MENU SCENE: optional big `title`, optional normal `text`, `choices` or `buttons`.
             center: true puts the title and buttons in the middle of the screen.
             low: true puts the buttons lower on the screen; small: true shrinks the text;
-            textAtBottom: true puts the text under the picture */}
+            textAtBottom: true puts the text under the picture;
+            loader: true shows a loading bar instead of the buttons until every asset is loaded. */}
         {scene.type === "menu" && (
           <>
             {scene.title && <div className={`menu-title${scene.center ? " center" : ""}`}>{t(scene.title)}</div>}
-            {scene.cornerText && <div className="corner-text">{scene.cornerText}</div>}   {/* <- add this */}
+            {/* small text in the bottom right corner */}
+            {scene.cornerText && <div className="corner-text">{scene.cornerText}</div>}
             {scene.text && <QuestionBox small={scene.small} bottom={scene.textAtBottom}>{t(scene.text)}</QuestionBox>}
             {/* `choices` = a normal answer box (same as the interview). `buttons` = round menu buttons. */}
             {scene.choices && <Choices choices={scene.choices} onPick={pick} soft={scene.softHover} />}
             {scene.buttons && (
               <div className={`menu-buttons${scene.low ? " low" : ""}${scene.textAtBottom ? " lowest" : ""}${scene.center ? " center" : ""}`}>
-                {scene.buttons.map((b, i) => (
-                  <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
-                ))}
+                {/* first menu only: the loading bar replaces the buttons (Start) until everything is loaded */}
+                {scene.loader && !loading.ready ? (
+                  <LoadingBar progress={loading.progress} />
+                ) : (
+                  scene.buttons.map((b, i) => (
+                    <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
+                  ))
+                )}
               </div>
             )}
           </>
         )}
 
-        {/* map scenes: the text bar only exists when there is a prompt */}
+        {/* MAP SCENE: the text bar only exists when there is a prompt (the arrows are the hotspots above) */}
         {scene.type === "map" && !!t(scene.prompt) && <QuestionBox small>{t(scene.prompt)}</QuestionBox>}
 
+        {/* QUIZ SCENE: question on top, answers at the bottom */}
         {scene.type === "quiz" && (
           <>
             <QuestionBox>{t(scene.question)}</QuestionBox>
@@ -121,6 +137,7 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
         {scene.type === "end" && (
           scene.email ? (
             <>
+              {/* small tag above the email image: title + verdict (good / neutral / bad) */}
               {scene.title && (
                 <div className="end-tag">
                   <span>{t(scene.title)}</span>
@@ -128,13 +145,14 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
                 </div>
               )}
               <div className="email-back">
-              {scene.buttons.map((b, i) => (
-                <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
-              ))}
-            </div>
+                {scene.buttons.map((b, i) => (
+                  <button key={i} className="choice" onClick={() => pick(b)}>{b.text}</button>
+                ))}
+              </div>
             </>
           ) : (
             <div className="end-wrap">
+              {/* the dark card with the ending's title and text */}
               <div className="end-card">
                 <div className="end-title">{t(scene.title)}</div>
                 <div className="end-text">{t(scene.text)}</div>
@@ -151,7 +169,9 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
 
       {/* LAYER 5: controls that stay on every page: home (top left), points meter (left), chatbot (bottom right) */}
       <div className="layer layer-controls">
+        {/* points meter: interview questions only */}
         {scene.type === "quiz" && <Meter points={stats.points} delta={delta} />}
+        {/* home button: goes back to the first page and restarts the game (reset = true) */}
         {showHome && (
           <button className="home-btn" aria-label="Home" title="Back to the first page"
                   onClick={() => goTo("menu", null, true)}>
@@ -161,6 +181,7 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
             </svg>
           </button>
         )}
+        {/* chatbot button: opens Chris's phone */}
         {hasChatbot && (
           <button className="chat-btn" aria-label="Ask Chatbot" title="Ask Chatbot"
                   onClick={() => setPhoneOpen(true)}>
@@ -174,7 +195,8 @@ export default function Scene({ scene, stats, goTo, showHome, delta }) {
         )}
       </div>
 
-      {/* LAYER 6: Chris's phone. Click anywhere to close it. */}
+      {/* LAYER 6: Chris's phone. Click anywhere to close it.
+          A scene without its own `phone` lines uses PHONE.fallback. */}
       {phoneOpen && (
         <Phone
           phone={scene.phone || PHONE.fallback}

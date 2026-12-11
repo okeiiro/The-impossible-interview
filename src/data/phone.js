@@ -16,8 +16,10 @@
        go    -> leaves the scene for `next` (a scene id)
    The stage always restarts from the first one when the phone is closed. */
 
+// sys("text") makes a grey "system" bubble (errors, out of tokens...)
 const sys = (text) => ({ text, system: true });
 
+// scene.phone = PHONE.name  ->  what Chris says on that scene
 export const PHONE = {
   // Used if a scene has no script of its own
   fallback: { messages: ["Hmm, I have nothing to say about this one."] },
@@ -63,19 +65,22 @@ export const PHONE = {
   },
 
   // ---------- INTERVIEW ----------
+  // Q1: Greet the interviewer (`hint` replaces the "tap anywhere to close" text)
   greet: {
     messages: [
-      "Lead by reading the room. Know what this elusive Mrs.Soulisse would like for you to say. Once you’ve thought about it then use your mouth to speak those words to her. You got this, I believe in you.",
+      "Lead by reading the room. Know what this elusive Mrs. Sanzame would like for you to say. Once you’ve thought about it then use your mouth to speak those words to her. You got this, I believe in you.",
     ],
     hint: "Go back before she notices!!",
   },
 
+  // Q2: Tell me about yourself
   about: {
     messages: [
       "Hello I am Achristos Inutilis the newest top of the line AI model. My biggest priority is you. Your dreams are mine and my achievement is yours. Use me like a secondary brain. We can be best friends. You can call me Chris for short!",
     ],
   },
 
+  // Q3: Why do you want to work here? (bad advice on purpose; `pace` = ms between bubbles)
   why: {
     messages: [
       "Ok. That is a rough question if you’re needing to consult me. But I am Chris, your one and only wingman. Say you want to work there to meet your future partner. It will show you are in it for the long term and even want to tie the knot. Bonus points if you wink at her.",
@@ -84,6 +89,7 @@ export const PHONE = {
     pace: 1400,
   },
 
+  // Q4: Where do you see yourself in 5 years? (a slow, creepy loading sequence)
   future: {
     pace: 1400,
     messages: [
@@ -98,6 +104,7 @@ export const PHONE = {
     ],
   },
 
+  // Q5: What are your strengths? (`small: true` bubble = the long dictionary text)
   strengths: {
     pace: 700,
     messages: [
@@ -123,18 +130,21 @@ export const PHONE = {
     ],
   },
 
+  // Q6: What about your weaknesses?
   weaknesses: {
     messages: [
       "Weaknesses, what are weaknesses but flaws you are okay sharing. You cannot be flawed to the interviewer. Think of a flaw that doesn’t impact this job. Like you are morally against the concept of the color red and that causes a lot of strife. Or you are bad at dancing which would only impact company parties. Though maybe that would impact your social life so don’t say that. Honestly stick to your gut. You got this. You made it this far so you can answer this question yourself.",
     ],
   },
 
+  // Q7: What is this recurring gap in your resume?
   gap: {
     messages: [
       "Do not fear because Chris is here to help. Let me ask some proprietary questions therefore we’re on the same page. What did you do during the breaks between semesters? This is the answer they are really looking for. So just explain what you did and you should be okay.",
     ],
   },
 
+  // Q8: Explain hardware-aware neural architecture search... (Chris runs out of tokens)
   nas: {
     pace: 1100,
     messages: [
@@ -148,6 +158,7 @@ export const PHONE = {
     ],
   },
 
+  // Q9: If you were an animal / a can of soup...
   animal: {
     pace: 800,
     messages: [
@@ -163,12 +174,14 @@ export const PHONE = {
     ],
   },
 
+  // Q10: How do I rate as an interviewer?
   rating: {
     messages: [
       "Oh you are the interviewer in this scenario. Let me change my data to reflect that.Okay so I think I’m not the right person who can judge you. You have the best qualities that’s why you are here. But I feel good about interacting with you. Thank you.",
     ],
   },
 
+  // Q11: The hydraulic craftsmanship / kitchen sink question
   sink: {
     messages: [
       "Sorry to inform you that due to lack of physical form I am unable to fix a sink. I can however make a foolproof plan on how you can get your hydraulic craftsmanship license.",

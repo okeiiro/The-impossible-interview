@@ -1,4 +1,4 @@
-// The scene the game starts on
+// The scene the game starts on (also where the home button leads)
 export const START_SCENE = "menu";
 
 // Variables tracked during play (points, player name, flags, etc.)
@@ -9,7 +9,7 @@ export const INITIAL_STATS = { points: 0, playerName: "" };
 // -2 = the worst one). See POINTS in office.js. There are 11 scored questions
 // (office.js checks this number at load time).
 export const POINTS_PER_QUESTION = 2;   // best score per question
-export const QUESTION_COUNT = 11;
+export const QUESTION_COUNT = 11;       // number of scored questions
 export const MAX_POINTS = POINTS_PER_QUESTION * QUESTION_COUNT; // 22 (min is -22)
 
 // FINAL ENDING (used by the last interview question as its `next`):
@@ -17,7 +17,7 @@ export const MAX_POINTS = POINTS_PER_QUESTION * QUESTION_COUNT; // 22 (min is -2
 //   less than half of the max points  -> worst candidate of all time
 //   anything in between               -> neutral "someone else was better" ending
 export const endingByPoints = (stats) => {
-  if (stats.points >= MAX_POINTS) return "ending_job";
-  if (stats.points < -8) return "ending_worst";
-  return "ending_neutral";
+  if (stats.points >= MAX_POINTS) return "ending_job";   // perfect run
+  if (stats.points < -8) return "ending_worst";          // very low total
+  return "ending_neutral";                                // everything else
 };
